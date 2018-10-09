@@ -1,2 +1,8 @@
 [Home](Home.md)
 [Architecture](Architecture.md)
+[Architecture Background](architecture-background.md)
+[Setting up a Development Environment](dev-environment.md)
+[Testing Strategy](testing-strategy.md)
+[Maintenance](maintenance.md)
+[Deployment](deployment.md)
+[Troubleshooting](troubleshooting.md)
