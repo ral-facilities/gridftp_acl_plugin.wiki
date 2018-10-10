@@ -26,13 +26,18 @@ To stop the machine run `vagrant halt`, to destroy the machine `vagrant destroy`
 
 ### Setting up a build environment
 
+Drop into a `devtoolset-6` environment to get C++11
+```
+scl enable devtoolset-6 bash
+```
+
 Navigate to the `src` folder inside the VM and then run
 ```
 mkdir build
 cd build
 cmake3 -GNinja ../
 ```
-This will generate the ninja build files needed to build the code. If you modify the `CMakeLists.txt` file then you will need to run the `cmake3` step again the update the ninja build files.
+This will generate the ninja build files needed to build the code. If you modify the `CMakeLists.txt` file or add new files then you will need to run the `cmake3` step again the update the ninja build files.
 
 ### Building the code
 
@@ -41,6 +46,13 @@ Once the build environment has been created then you simply need to run
 ninja
 ```
 from the `src/build` directory. This will generate the `GridftpACLPlugin` executable that can be run.
+
+### Testing the code
+
+To run the tests run
+```
+ninja test
+```
 
 ## Documentation Development
 
