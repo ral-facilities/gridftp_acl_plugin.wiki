@@ -14,4 +14,6 @@ The DAaaS system works round this by having an additional service for updating t
 
 The aim of this project is build a plugin that also transfers permissions when the system initiates a third party transfer (thus making the DAaaS system simpler)
 
+[[/images/gridftp-plugin.png]]
+
 As well as conventional posix permissions, some of the storage systems use Access Control Lists (ACLs) - the plugin can also replicate ACLs on to the target file as well.
