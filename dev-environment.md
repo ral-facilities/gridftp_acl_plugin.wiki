@@ -60,4 +60,8 @@ The documentation for the project is held in the GitHub wiki next to the code (h
 
 It is just plain markdown so can be edited in any standard text editor but Visual Studio Code is also a good tool with support for previewing the markdown live as you're editing using the `Markdown Preview Github Styling` extension.
 
+## Images
+
+Diagrams are all created using draw.io either in the browser or using the desktop app. The key is that all the images are saved as pngs that embed the source so they can both be integrated into the markdown but also still edited again using draw.io later.
+
 
