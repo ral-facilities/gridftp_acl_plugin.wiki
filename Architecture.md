@@ -1,13 +1,25 @@
 # Architecture
 
 ## Context
+The Data Analysis as a Service (DAaaS) system at STFC uses GridFTP nodes to transfer data between storage instances that are connected to virtual machines (VMs) closer to users.
 
+[[/images/context.png]]
+
+The system makes use of the third party transfer functionality provided by GridFTP, however this does not transfer posix permissions when the file is transferred - instead it transfers with the permissions of the user who transferred the file.
+
+The DAaaS system works round this by having an additional service for updating the permissions of files that have been transferred so they match the source.
+
+The aim of this project is build a plugin that also transfers permissions when the system initiates a third party transfer (thus making the DAaaS system simpler)
+
+[[/images/gridftp-plugin.png]]
 
 ## Containers
 
+> TODO: To be written, we first need to understand the structure of a grid ftp plugin before we can decide what the code structure is going to be
 
 ## Components
 
+> TODO: To be written, we first need to understand the structure of a grid ftp plugin before we can decide what the code structure is going to be
 
 ## Technologies
 
