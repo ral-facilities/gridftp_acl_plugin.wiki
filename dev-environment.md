@@ -54,6 +54,20 @@ To run the tests run
 ninja test
 ```
 
+### Running code analysis
+
+To run the static code analysis run:
+```
+./run-code-analysis.sh
+```
+from the `src` folder.
+
+To run the code coverage run:
+```
+./run-code-coverage.sh
+```
+from the `src` folder. Note this will output to the console but also produce a html report in `src/build/coveragereportall`
+
 ## Documentation Development
 
 The documentation for the project is held in the GitHub wiki next to the code (https://github.com/ral-facilities/gridftp_acl_plugin/wiki) and can be edited live or the repo can be cloned and the documentation edited locally (this is a different repo from the one containing the source https://github.com/ral-facilities/gridftp_acl_plugin.wiki.git).
