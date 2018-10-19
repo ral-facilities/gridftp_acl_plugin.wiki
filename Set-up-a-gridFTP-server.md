@@ -64,7 +64,7 @@ $cp ~/vbox_folder/globus-toolkit-repo-latest.noarch.rpm ~/
 $sudo rpm -hUv globus-toolkit-repo-latest.noarch.rpm
 $sudo yum install globus-data-management-client
 
-Install your gridftp server:
+## Install your gridftp server:
 
 $sudo yum install globus-gridftp-server globus-gridftp-server-progs
 
