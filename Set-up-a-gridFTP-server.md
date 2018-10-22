@@ -46,18 +46,18 @@ The gridFtp server now needs to be started (you can ssh into the box to do this)
 
 Start your server in anonymous mode, using port 5000:
 
-$globus-gridftp-server -control-interface 127.0.0.1 -aa -p 5000
+`$globus-gridftp-server -control-interface 127.0.0.1 -aa -p 5000 &`
 
 Create a test file:
 
-$echo "test" > ~/test.txt
+`$echo "test" > ~/test.txt`
 
 And use globus-url-copy to test the server is working:
 
-$globus-url-copy -list file:///home/user/
+`$globus-url-copy -list file:///home/${USER}/`
 
 * should list "user" directory"
 
-$globus-url-copy -v file:///home/user/test.txt ftp://localhost:5000/tmp/
+`$globus-url-copy -v file:///home/${USER}/test.txt ftp://localhost:5000/tmp/`
 
 * should copy this file to /tmp/ folder
