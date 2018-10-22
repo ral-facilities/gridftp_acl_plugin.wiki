@@ -1,7 +1,7 @@
 The gridFTP server and globus toolkit can be automatically installed by provisioning your Vagrant box.
 To do this, create a new Ansible yaml file to the "dev-environment/roles/tasks/" directory called "globus.yml":
 
-`
+```
 ---
 - name: Check if globus toolkit installed with stat
   stat:
@@ -34,7 +34,7 @@ To do this, create a new Ansible yaml file to the "dev-environment/roles/tasks/"
     - globus-data-management-client
     - globus-gridftp-server
     - globus-gridftp-server-progs
-`
+```
 
 You now need to include this file in the main yaml build process. To do this add:
 
