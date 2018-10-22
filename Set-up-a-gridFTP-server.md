@@ -1,18 +1,44 @@
 The gridFTP server and globus toolkit can be automatically installed by provisioning your Vagrant box.
-To do this, copy the following lines into your Vagrantfile:
+To do this, create a new Ansible yaml file to the "dev-environment/roles/tasks/" directory called "globus.yml":
 
-$install_globus_tools = <<-SCRIPT
-wget http://www.globus.org/ftppub/gt6/installers/repo/globus-toolkit-repo-latest.noarch.rpm
-rpm -hUv globus-toolkit-repo-latest.noarch.rpm
-yum install -y globus-data-management-client
-yum install -y globus-gridftp-server globus-gridftp-server-progs
-yum install -y globus-gridftp-server globus-gridftp-server-progs
-rm -rf globus-toolkit-repo-latest.noarch.rpm
-SCRIPT
- 
-And within the configuration block of code for the Vagrant box, run this script with the following command:
+---
+- name: Check if globus toolkit installed with stat
+  stat:
+    path: /usr/bin/globus-version
+  register: globus_stat
 
-machine.vm.provision "shell", inline: $install_globus_tools
+- name: Download globus toolkit
+  get_url:
+    url: http://www.globus.org/ftppub/gt6/installers/repo/globus-toolkit-repo-latest.noarch.rpm
+    dest: /tmp/globus-toolkit.rpm
+    validate_certs: false
+  become: true
+  when: globus_stat.stat.exists == False
+
+- name: Install globus toolkit
+  yum:
+    name: /tmp/globus-toolkit.rpm
+    state: present
+  become: true
+  when: globus_stat.stat.exists == False
+
+- name: Install globus toolkit additions and gridFTP server
+  yum:
+    name: "{{ packages }}"
+    state: present
+  become: true
+  when: globus_stat.stat.exists == False
+  vars:
+    packages:
+    - globus-data-management-client
+    - globus-gridftp-server
+    - globus-gridftp-server-progs
+
+You now need to include this file in the main yaml build process. To do this add:
+
+include globus.yml
+
+to the "main.yml" file present in the same directory.
 
 The gridFtp server now needs to be started (you can ssh into the box to do this).
 
