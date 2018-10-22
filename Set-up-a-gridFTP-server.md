@@ -38,7 +38,7 @@ To do this, create a new Ansible yaml file to the "dev-environment/roles/tasks/"
 
 You now need to include this file in the main yaml build process. To do this add:
 
-include globus.yml
+`include globus.yml`
 
 to the "main.yml" file present in the same directory.
 
