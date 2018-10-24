@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Architecture](Architecture)
 - [Architecture Background](architecture-background)
+- [GridFTP Plugin Structure](gridftp-plugin-structure)
 - [Setting up a Development Environment](dev-environment)
 - [Setting up a GridFTP Server](Set-up-a-gridFTP-server)
 - [Testing Strategy](testing-strategy)
