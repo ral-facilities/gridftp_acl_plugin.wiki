@@ -1,54 +1,58 @@
 The gridFTP server and globus toolkit can be automatically installed by provisioning your Vagrant box.
-To do this, create a new Ansible yaml file to the "dev-environment/roles/tasks/" directory called "globus.yml":
+To do this, you need to create a new Ansible role.
+First, create a new folder called "gridftp" in the "dev-environment/roles/" directory and within the "gridftp" folder create a sub folder called "tasks" and within "tasks", create a file called "main.yml" containing the following code:
 
 ```
 ---
-- name: Check if globus toolkit installed with stat
-  stat:
-    path: /usr/bin/globus-version
-  register: globus_stat
-
-- name: Download globus toolkit
-  get_url:
-    url: http://www.globus.org/ftppub/gt6/installers/repo/globus-toolkit-repo-latest.noarch.rpm
-    dest: /tmp/globus-toolkit.rpm
-    validate_certs: false
-  become: true
-  when: globus_stat.stat.exists == False
-
-- name: Install globus toolkit
-  yum:
-    name: /tmp/globus-toolkit.rpm
-    state: present
-  become: true
-  when: globus_stat.stat.exists == False
-
-- name: Install globus toolkit additions and gridFTP server
+- name: Install globus libraries
   yum:
     name: "{{ packages }}"
     state: present
   become: true
-  when: globus_stat.stat.exists == False
   vars:
     packages:
-    - globus-data-management-client
+    - globus-common
+    - globus-common-devel
+    - globus-ftp-client
+    - globus-ftp-client-devel
+    - globus-ftp-control
+    - globus-ftp-control-devel
+    - globus-gass-copy-progs
     - globus-gridftp-server
     - globus-gridftp-server-progs
+    - globus-gridftp-server-devel
+
+- name: Install myproxy
+  yum:
+    name: myproxy
+    state: present
+  become: true
 ```
 
-You now need to include this file in the main yaml build process. To do this add:
+This now completes the creation of a new Ansible role. To include this role in your build you need to now edit the yaml file located here: 
 
-`include globus.yml`
+`gridftp_acl_plugin/dev-environment/gridftp-plugin-dev.yml`
 
-to the "main.yml" file present in the same directory.
+Under "roles", add
+`- gridftp`
+following the indentation pattern for the other roles already added.
 
-The gridFtp server now needs to be started (you can ssh into the box to do this).
+Once this is done, start your vagrant boxes
+`vagrant up`
 
-Start your server in anonymous mode, using port 5000:
+Which may need to be reprovisioned to make sure your file changes are implemented e.g.
+`vagrant provision machine1`
+
+Then log in to your vagrant box
+`vagrant ssh machine1`
+
+Once inside, you can check that your gridFTP server is installed and functions by running the following tests.
+
+First, start your server in anonymous mode, using port 5000:
 
 `$globus-gridftp-server -control-interface 127.0.0.1 -aa -p 5000 &`
 
-Create a test file:
+Create a test file
 
 `$echo "test" > ~/test.txt`
 
@@ -56,8 +60,8 @@ And use globus-url-copy to test the server is working:
 
 `$globus-url-copy -list file:///home/${USER}/`
 
-* should list "user" directory"
+* should list the files in the "user" directory"
 
 `$globus-url-copy -v file:///home/${USER}/test.txt ftp://localhost:5000/tmp/`
 
-* should copy this file to /tmp/ folder
+* should copy the test.txt file to the /tmp/ folder using the gridFTP server you have created
