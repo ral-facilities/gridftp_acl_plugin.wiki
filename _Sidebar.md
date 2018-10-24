@@ -2,6 +2,7 @@
 - [Architecture](Architecture)
 - [Architecture Background](architecture-background)
 - [Setting up a Development Environment](dev-environment)
+- [Setting up a GridFTP Server](Set-up-a-gridFTP-server)
 - [Testing Strategy](testing-strategy)
 - [Maintenance](maintenance)
 - [Deployment](deployment)
