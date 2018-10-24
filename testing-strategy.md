@@ -42,9 +42,9 @@ Development testing is primarily managed and maintained by the developers. Devel
 
 System Testing
 ---------------------
-Most system testing will be story-based against pieces of development as they come through. Where possible there will also be automated end-to-end (E2E) regression tests created that run using the latest build.
+Most system testing will be story-based against pieces of development as they come through. Where possible there will also be automated end-to-end (E2E) regression tests created that run using the latest code.
 
-One advantage of automating some of these tests is that they can be run frequently eg as part of every build rather than waiting for a deployment of the system.
+One advantage of automating some of these tests is that they can be run frequently eg as part of every build rather than waiting for a deployment of the system. Due to the current lack of a build agent these will likely need to be run manually at regular intervals rather than for each new build.
 
 System testing will also include some **unscripted testing**, whereby if developers and testers during development identify previously unflagged possible risk areas then these may be investigated. Any discovered bugs would subsequently be reported.
 
