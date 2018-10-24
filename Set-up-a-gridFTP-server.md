@@ -60,7 +60,7 @@ And use globus-url-copy to test the server is working:
 
 `$globus-url-copy -list file:///home/${USER}/`
 
-* should list "user" directory" and checks that globus tools are installed correctly
+* should list the files in the "user" directory"
 
 `$globus-url-copy -v file:///home/${USER}/test.txt ftp://localhost:5000/tmp/`
 
