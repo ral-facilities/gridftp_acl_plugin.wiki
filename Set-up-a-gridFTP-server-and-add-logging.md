@@ -75,5 +75,6 @@ log_single /var/log/gridftp/gridftp-auth.log
 log_transfer /var/log/gridftp/gridftp.log
 log_module stdio:buffer=0:interval=1
 
-$DEBUG 1```
+$DEBUG 1
+```
 
