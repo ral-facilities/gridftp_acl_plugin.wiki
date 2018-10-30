@@ -67,7 +67,7 @@ And use globus-url-copy to test the server is working:
 * should copy the test.txt file to the /tmp/ folder using the gridFTP server you have created
 
 ## Logging
-Logging can be added either from the command line by adding `-d ALL`, or by editing the grid ftp config file in `/etc/gridftp.conf`:
+Logging can be added either from the command line by adding `-d ALL`, or by editing the grid ftp config file in `/etc/gridftp.conf` to include the following lines:
 
 ```# Configure gridftp logging
 log_level INFO,TRANSFER
