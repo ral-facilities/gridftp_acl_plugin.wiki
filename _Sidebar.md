@@ -3,7 +3,7 @@
 - [Architecture Background](architecture-background)
 - [GridFTP Plugin Structure](gridftp-plugin-structure)
 - [Setting up a Development Environment](dev-environment)
-- [Setting up a GridFTP Server](Set-up-a-gridFTP-server)
+- [Setting up a GridFTP Server and Add Logging](Set-up-a-gridFTP-server-and-add-logging)
 - [Testing Strategy](testing-strategy)
 - [Maintenance](maintenance)
 - [Deployment](deployment)
