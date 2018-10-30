@@ -65,3 +65,15 @@ And use globus-url-copy to test the server is working:
 `$globus-url-copy -v file:///home/${USER}/test.txt ftp://localhost:5000/tmp/`
 
 * should copy the test.txt file to the /tmp/ folder using the gridFTP server you have created
+
+## Logging
+Logging can be added either from the command line by adding `-d ALL`, or by editing the grid ftp config file in `/etc/gridftp.conf`:
+
+```# Configure gridftp logging
+log_level INFO,TRANSFER
+log_single /var/log/gridftp/gridftp-auth.log
+log_transfer /var/log/gridftp/gridftp.log
+log_module stdio:buffer=0:interval=1
+
+$DEBUG 1```
+
