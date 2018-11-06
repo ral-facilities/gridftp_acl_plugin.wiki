@@ -56,6 +56,19 @@ User Acceptance Testing
 -------------------
 In Sprint review meetings, the project team will demonstrate the user story implementation in the Test environment (this may be synonymous with the Dev environment in the early stages). Business users will be talked through the acceptance criteria for each committed story in the sprint using the latest version of master. Post-review meeting, the business users may perform their user acceptance testing by following SMG guidelines to run the GridFTP solution themselves to evaluate the functionality and usability of the application. Any issue or suggestions identified in the user evaluation period shall be communicated to the development team for further action; most likely story creation and prioritisation.
 
+Automated System Testing
+--------------------
+There is an automated system test framework set-up. Here are the steps required to run these:
+
+* First follow the instructions to setup a development environment as [here](https://github.com/ral-facilities/gridftp_acl_plugin/wiki/dev-environment)
+
+* ssh into machine1 and then run `python36 -m venv . ` from ~ (this creates a python virtual environment that is needed to run the tests)
+
+* Then use `source ./bin/activate` to enter the python virtual environment
+
+* Then `cd systemTests` and `pip install -r requirements.txt` to install the required python packages
+
+* Finally `cd test-scenarios` and run the system tests using `pytest`
 
 Deployment Testing
 --------------------
@@ -67,3 +80,13 @@ Specific Validation Goals
 -------------
 
 This section will contain several high-level test scenarios that when passed will constitute a reasonable indicator of whether this project stream is complete
+
+* A GridFTP plugin can be created and deployed
+
+* A GridFTP plugin can GET the permissions of a file
+
+* A GridFTP plugin can SET the permissions of a file
+
+* A GridFTP plugin can GET the permissions of a file on input and SET the same permissions when the file is transferred
+
+* To Be Continued
