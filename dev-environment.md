@@ -6,6 +6,7 @@
 In order to start development you will need to clone the code base from https://github.com/ral-facilities/gridftp_acl_plugin.git or using the corresponding ssh address if you have uploaded your key to GitHub.
 
 ### Starting a development VM
+#### Locally
 The development machine runs inside a vagrant virtual machine, for this you will need to install the following software:
 - [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 - [Vagrant](https://www.vagrantup.com/)
@@ -23,6 +24,19 @@ vagrant ssh
 The code is then mounted in the VM at `~/src`.
 
 To stop the machine run `vagrant halt`, to destroy the machine `vagrant destroy`.
+
+#### On OpenStack
+To configure a machine on OpenStack you will need an Ansible control machine - the local development VM can also act as an Ansible control machine or you can install Ansible on a different machine.
+
+Spin up a machine on openstack.stfc.ac.uk and take note of the IP address, you will also need to add the public ssh of the Ansible control machine to the authorized_keys for the new machine in OpenStack.
+
+Add a hosts file to the `dev-environment` folder in the code base (there is a `hosts.template` file) and add the new dev machine IP to the top, fill in your FedID as the user Ansible should run as in order to log into the OpenStack machine.
+
+Then on the Ansible control machine with the `dev-environment` folder from this codebase in, run:
+```
+ansible-playbook -i hosts gridftp-plugin-dev.yml
+```
+Wait for the playbook to run and then you can clone the code base on the target machine and follow the instructions below.
 
 ### Setting up a build environment
 
